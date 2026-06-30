@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>HopeLog API テスト</title>
+</head>
+<body>
+  <h1>HopeLog API テスト</h1>
+
+  <h2>1. POST /api/logs（記録追加）</h2>
+  気分 (mood): <input id="mood" type="number" value="6"><br>
+  睡眠時間 (sleep_hours): <input id="sleep" type="number" step="0.1" value="6.5"><br>
+  ストレス要因 (stress): <input id="stress" type="text" value="学校"><br>
+  メモ (memo): <input id="memo" type="text" value="集中できた"><br>
+  <button onclick="addLog()">追加</button>
+  <pre id="postResult"></pre>
+
+  <script>
+    async function addLog() {
+      const data = {
+        mood: Number(document.getElementById("mood").value),
+        sleep_hours: Number(document.getElementById("sleep").value),
+        stress: document.getElementById("stress").value,
+        memo: document.getElementById("memo").value,
+      };
+
+      const res = await fetch("http://localhost:3000/api/logs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const json = await res.json();
+      document.getElementById("postResult").textContent = JSON.stringify(json, null, 2);
+    }
+  </script>
+
+  <h2>2. GET /api/logs（一覧取得）</h2>
+  <button onclick="getLogs()">一覧を取得</button>
+  <pre id="logsResult"></pre>
+
+  <script>
+    async function getLogs() {
+      const res = await fetch("http://localhost:3000/api/logs");
+      const json = await res.json();
+      document.getElementById("logsResult").textContent = JSON.stringify(json, null, 2);
+    }
+  </script>
+
+  <h2>3. GET /api/analysis/trend（傾向分析）</h2>
+  <button onclick="getTrend()">傾向を取得</button>
+  <pre id="trendResult"></pre>
+
+  <script>
+    async function getTrend() {
+      const res = await fetch("http://localhost:3000/api/analysis/trend");
+      const json = await res.json();
+      document.getElementById("trendResult").textContent = JSON.stringify(json, null, 2);
+    }
+  </script>
+
+</body>
+</html>

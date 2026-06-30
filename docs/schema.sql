@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS logs (
+  id SERIAL PRIMARY KEY,
+  mood INTEGER,
+  sleep_hours REAL,
+  stress TEXT,
+  memo TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
